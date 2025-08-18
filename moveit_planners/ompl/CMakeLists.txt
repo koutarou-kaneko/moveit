@@ -17,6 +17,10 @@ find_package(ompl REQUIRED)
 if(TARGET ompl::ompl)
   moveit_get_include_and_libs_from_target(OMPL ompl::ompl)
 endif()
+if(NOT TARGET ompl::ompl)
+  set(OMPL_INCLUDE_DIRS /usr/local/include)
+  set(OMPL_LIBRARIES /usr/local/lib/libompl.so)
+endif()
 
 generate_dynamic_reconfigure_options("ompl_interface/cfg/OMPLDynamicReconfigure.cfg")
 

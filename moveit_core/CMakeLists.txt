@@ -1,6 +1,13 @@
 cmake_minimum_required(VERSION 3.1.3)
 project(moveit_core)
 
+find_package(fmt REQUIRED)
+if(TARGET fmt::fmt)
+  set(FMT_LIB fmt::fmt)
+else()
+  set(FMT_LIB fmt)
+endif()
+
 if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
   # Silent these warnings. They are too often false-positives.
   message("TODO: Analyse and fix gcc's maybe-uninitialized warnings")
